@@ -1,0 +1,74 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int S1 , S2 ,Det;
+int main(){
+    int r,c;
+    cout<<"Enter no of rows: ";
+    cin>>r;
+    cout<<"Enter no of columns: ";
+    cin>>c;
+
+    int arr[5][5];
+
+    cout<<"Enter elements: ";
+    for(int i=0;i<r;i++)
+        for(int j=0;j<c;j++)
+            cin>>arr[i][j];
+        
+    cout<<"Mtrix is:"<<endl;
+    for(int i=0;i<r;i++){
+        for(int j=0;j<c;j++){
+            cout<<arr[i][j]<<" ";
+        }
+        cout<<endl;
+    }   
+
+    S1=arr[0][0]+arr[1][1]+arr[2][2];
+    cout<<"Trace of matrix is: "<<S1<<endl;
+    S2=(arr[1][1]*arr[2][2])-(arr[1][2]*arr[2][1]) + (arr[0][0]*arr[1][1])-(arr[0][1]*arr[1][0]) + (arr[0][0]*arr[2][2])-(arr[0][2]*arr[2][0]);
+    cout<<"Sum of minors of diagonal elements: "<<S2<<endl;
+
+
+    Det = arr[0][0]*(arr[1][1]*arr[2][2] - arr[1][2]*arr[2][1])
+        - arr[0][1]*(arr[1][0]*arr[2][2] - arr[1][2]*arr[2][0])
+        + arr[0][2]*(arr[1][0]*arr[2][1] - arr[1][1]*arr[2][0]);
+
+
+    cout<<"Determinant of matrix is: "<<Det<<endl;
+
+    // finding roots of cubic
+    int a=-S1;
+    int b=S2;
+    int d=-Det;
+
+    double p =b - (a*a)/3.0;
+    double q = (2*a*a*a)/27.0 - (a*b)/3.0 + d;
+    double delta = pow(q/2.0 , 2)+ pow(p/3.0 , 3);
+    double shift = a/3.0;
+
+    const double EPS = 1e-10;
+
+    if(delta > EPS){
+        double u= cbrt(-q/2.0 + sqrt(delta));
+        double v= cbrt(-q/2.0 - sqrt(delta));
+        double root = u+v-shift;
+        cout<<"Eigen value is "<<root<<endl;
+        cout<<"there is mistake in matrix"<<endl;
+    }
+
+    else{
+        double r=2 * sqrt(-p /3.0);
+        double inner=(3.0*q)/(2.0*p)*sqrt(-3.0/p);
+        inner=max(-1.0,min(1.0,inner));
+        double theta = acos(inner);
+
+        for(int k=0;k<3;k++){
+            double root = r * cos((theta + 2 * M_PI * k) / 3.0) - shift;
+
+            cout<<"Eigen value "<<k+1<<"is "<<root<<endl;
+        }
+    }
+    return 0;  
+}
